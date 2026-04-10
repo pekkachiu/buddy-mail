@@ -1,0 +1,33 @@
+# buddy-mail TODO
+
+## Phase 1 — 骨架 + 設定
+
+- [x] package.json + tsconfig.json
+- [x] MCP Server 入口（src/index.ts）能被 Claude Code 載入
+- [x] src/types.ts：定義所有共用型別
+- [x] src/errors.ts：定義錯誤類型
+- [x] src/config/index.ts：Keychain 整合 + 環境變數 fallback
+- [x] src/github/client.ts：IGitHubClient 介面 + Octokit 實作 + Rate Limit 追蹤
+
+## Phase 2 — 初始化 + 好友系統
+
+- [ ] src/github/mailbox.ts：建立 buddy-mailbox repo + friends.json
+- [ ] src/github/friends.ts：好友 CRUD、friend-request Issue 管理
+- [ ] src/tools/init.ts：初始化流程（含隱私警告）
+- [ ] src/tools/add-friend.ts
+- [ ] src/tools/accept-friend.ts + reject-friend.ts
+- [ ] src/tools/friend-requests.ts + friends.ts + block.ts
+
+## Phase 3 — 寄信收信
+
+- [ ] src/github/issues.ts：Issue CRUD + metadata 解析
+- [ ] src/tools/send.ts：含互為好友驗證
+- [ ] src/tools/inbox.ts：含分頁 + 過濾 + 序號
+- [ ] src/tools/read.ts：支援序號 / ID / --latest
+- [ ] src/tools/reply.ts
+
+## Phase 4 — 體驗層 + 文件
+
+- [ ] src/animation/buddy.ts：ASCII 動畫
+- [ ] skills/buddy-mail.md：Skill 定義
+- [ ] README.md：安裝與使用說明
