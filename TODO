@@ -20,11 +20,11 @@
 
 ## Phase 3 — 寄信收信
 
-- [ ] src/github/issues.ts：Issue CRUD + metadata 解析
-- [ ] src/tools/send.ts：含互為好友驗證
-- [ ] src/tools/inbox.ts：含分頁 + 過濾 + 序號
-- [ ] src/tools/read.ts：支援序號 / ID / --latest
-- [ ] src/tools/reply.ts
+- [x] src/github/issues.ts：Issue CRUD + metadata 解析
+- [x] src/tools/send.ts：含互為好友驗證
+- [x] src/tools/inbox.ts：含分頁 + 過濾 + 序號
+- [x] src/tools/read.ts：支援序號 / ID / --latest
+- [x] src/tools/reply.ts
 
 ## Phase 4 — 體驗層 + 文件
 

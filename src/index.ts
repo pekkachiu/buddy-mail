@@ -18,6 +18,10 @@ import {
 } from "./tools/friend-requests.js";
 import { friendsInputSchema, runFriends } from "./tools/friends.js";
 import { blockInputSchema, runBlock } from "./tools/block.js";
+import { sendInputSchema, runSend } from "./tools/send.js";
+import { inboxInputSchema, runInbox } from "./tools/inbox.js";
+import { readInputSchema, runRead } from "./tools/read.js";
+import { replyInputSchema, runReply } from "./tools/reply.js";
 
 function textResult(text: string, isError = false): CallToolResult {
   const result: CallToolResult = {
@@ -132,6 +136,61 @@ export function createServer(): McpServer {
       wrap(async () => {
         const ctx = await buildContext();
         return runBlock(ctx, args);
+      }),
+  );
+
+  server.registerTool(
+    "buddy_mail_send",
+    {
+      description:
+        "寄信給好友：驗證雙方互為 accepted 後，在對方的 buddy-mailbox 開 Issue",
+      inputSchema: sendInputSchema,
+    },
+    async (args) =>
+      wrap(async () => {
+        const ctx = await buildContext();
+        return runSend(ctx, args);
+      }),
+  );
+
+  server.registerTool(
+    "buddy_mail_inbox",
+    {
+      description:
+        "列出自己信箱中來自好友的未讀信件（支援分頁，預設每頁 20 封）",
+      inputSchema: inboxInputSchema,
+    },
+    async (args) =>
+      wrap(async () => {
+        const ctx = await buildContext();
+        return runInbox(ctx, args);
+      }),
+  );
+
+  server.registerTool(
+    "buddy_mail_read",
+    {
+      description:
+        "讀取信件並自動標記已讀。target 可為序號（1,2,3...）、issue ID（#42 或 42）、或 --latest",
+      inputSchema: readInputSchema,
+    },
+    async (args) =>
+      wrap(async () => {
+        const ctx = await buildContext();
+        return runRead(ctx, args);
+      }),
+  );
+
+  server.registerTool(
+    "buddy_mail_reply",
+    {
+      description: "回覆信件：在對應的 Issue 加上 comment 並標記 replied",
+      inputSchema: replyInputSchema,
+    },
+    async (args) =>
+      wrap(async () => {
+        const ctx = await buildContext();
+        return runReply(ctx, args);
       }),
   );
 
