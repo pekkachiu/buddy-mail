@@ -11,12 +11,12 @@
 
 ## Phase 2 — 初始化 + 好友系統
 
-- [ ] src/github/mailbox.ts：建立 buddy-mailbox repo + friends.json
-- [ ] src/github/friends.ts：好友 CRUD、friend-request Issue 管理
-- [ ] src/tools/init.ts：初始化流程（含隱私警告）
-- [ ] src/tools/add-friend.ts
-- [ ] src/tools/accept-friend.ts + reject-friend.ts
-- [ ] src/tools/friend-requests.ts + friends.ts + block.ts
+- [x] src/github/mailbox.ts：建立 buddy-mailbox repo + friends.json
+- [x] src/github/friends.ts：好友 CRUD、friend-request Issue 管理
+- [x] src/tools/init.ts：初始化流程（含隱私警告）
+- [x] src/tools/add-friend.ts
+- [x] src/tools/accept-friend.ts + reject-friend.ts
+- [x] src/tools/friend-requests.ts + friends.ts + block.ts
 
 ## Phase 3 — 寄信收信
 
