@@ -42,7 +42,11 @@ describe("OctokitGitHubClient", () => {
     it("should return the authenticated username", async () => {
       mockOctokit.rest.users.getAuthenticated.mockResolvedValue({
         data: { login: "pekka-dev" },
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       const username = await client.getAuthenticatedUser();
@@ -54,7 +58,11 @@ describe("OctokitGitHubClient", () => {
     it("should return true when repo exists", async () => {
       mockOctokit.rest.repos.get.mockResolvedValue({
         data: { full_name: "pekka-dev/buddy-mailbox" },
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       const exists = await client.repoExists("pekka-dev", "buddy-mailbox");
@@ -73,11 +81,17 @@ describe("OctokitGitHubClient", () => {
     it("should create a public repo", async () => {
       mockOctokit.rest.repos.createForAuthenticatedUser.mockResolvedValue({
         data: { full_name: "pekka-dev/buddy-mailbox" },
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       await client.createRepo("buddy-mailbox", "My buddy-mail mailbox");
-      expect(mockOctokit.rest.repos.createForAuthenticatedUser).toHaveBeenCalledWith({
+      expect(
+        mockOctokit.rest.repos.createForAuthenticatedUser,
+      ).toHaveBeenCalledWith({
         name: "buddy-mailbox",
         description: "My buddy-mail mailbox",
         has_issues: true,
@@ -91,7 +105,11 @@ describe("OctokitGitHubClient", () => {
     it("should create an issue with labels", async () => {
       mockOctokit.rest.issues.create.mockResolvedValue({
         data: { number: 42 },
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       const issueNumber = await client.createIssue(
@@ -117,9 +135,17 @@ describe("OctokitGitHubClient", () => {
     it("should list issues with labels filter", async () => {
       mockOctokit.rest.issues.listForRepo.mockResolvedValue({
         data: [
-          { number: 1, title: "[buddy-mail] from alice", created_at: "2026-04-10T14:00:00Z" },
+          {
+            number: 1,
+            title: "[buddy-mail] from alice",
+            created_at: "2026-04-10T14:00:00Z",
+          },
         ],
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       const issues = await client.listIssues("pekka-dev", "buddy-mailbox", {
@@ -159,23 +185,35 @@ describe("OctokitGitHubClient", () => {
   });
 
   describe("getFileContent", () => {
-    it("should return file content decoded from base64", async () => {
+    it("should return file content decoded from base64 with sha", async () => {
       const content = JSON.stringify({ version: 1, friends: {} });
       const encoded = Buffer.from(content).toString("base64");
 
       mockRequest.mockResolvedValue({
-        data: { content: encoded, encoding: "base64" },
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        data: { content: encoded, encoding: "base64", sha: "abc123" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
-      const result = await client.getFileContent("pekka-dev", "buddy-mailbox", "friends.json");
-      expect(result).toBe(content);
+      const result = await client.getFileContent(
+        "pekka-dev",
+        "buddy-mailbox",
+        "friends.json",
+      );
+      expect(result).toEqual({ content, sha: "abc123" });
     });
 
     it("should return null when file not found", async () => {
       mockRequest.mockRejectedValue({ status: 404 });
 
-      const result = await client.getFileContent("pekka-dev", "buddy-mailbox", "friends.json");
+      const result = await client.getFileContent(
+        "pekka-dev",
+        "buddy-mailbox",
+        "friends.json",
+      );
       expect(result).toBeNull();
     });
   });
@@ -184,7 +222,11 @@ describe("OctokitGitHubClient", () => {
     it("should create a new file", async () => {
       mockRequest.mockResolvedValue({
         data: {},
-        headers: { "x-ratelimit-remaining": "4999", "x-ratelimit-limit": "5000", "x-ratelimit-reset": "1700000000" },
+        headers: {
+          "x-ratelimit-remaining": "4999",
+          "x-ratelimit-limit": "5000",
+          "x-ratelimit-reset": "1700000000",
+        },
       });
 
       await client.createOrUpdateFile(

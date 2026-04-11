@@ -27,6 +27,11 @@ export interface GitHubComment {
   readonly user?: { login: string } | null;
 }
 
+export interface GitHubFile {
+  readonly content: string;
+  readonly sha: string;
+}
+
 export interface IGitHubClient {
   getAuthenticatedUser(): Promise<string>;
   repoExists(owner: string, repo: string): Promise<boolean>;
@@ -43,17 +48,39 @@ export interface IGitHubClient {
     repo: string,
     options: ListIssuesOptions,
   ): Promise<GitHubIssue[]>;
-  getIssue(owner: string, repo: string, issueNumber: number): Promise<GitHubIssue>;
+  getIssue(
+    owner: string,
+    repo: string,
+    issueNumber: number,
+  ): Promise<GitHubIssue>;
   updateIssue(
     owner: string,
     repo: string,
     issueNumber: number,
     update: { state?: "open" | "closed"; labels?: string[] },
   ): Promise<void>;
-  addLabels(owner: string, repo: string, issueNumber: number, labels: string[]): Promise<void>;
-  listComments(owner: string, repo: string, issueNumber: number): Promise<GitHubComment[]>;
-  createComment(owner: string, repo: string, issueNumber: number, body: string): Promise<void>;
-  getFileContent(owner: string, repo: string, path: string): Promise<string | null>;
+  addLabels(
+    owner: string,
+    repo: string,
+    issueNumber: number,
+    labels: string[],
+  ): Promise<void>;
+  listComments(
+    owner: string,
+    repo: string,
+    issueNumber: number,
+  ): Promise<GitHubComment[]>;
+  createComment(
+    owner: string,
+    repo: string,
+    issueNumber: number,
+    body: string,
+  ): Promise<void>;
+  getFileContent(
+    owner: string,
+    repo: string,
+    path: string,
+  ): Promise<GitHubFile | null>;
   createOrUpdateFile(
     owner: string,
     repo: string,
@@ -154,7 +181,11 @@ export class OctokitGitHubClient implements IGitHubClient {
     return response.data as unknown as GitHubIssue[];
   }
 
-  async getIssue(owner: string, repo: string, issueNumber: number): Promise<GitHubIssue> {
+  async getIssue(
+    owner: string,
+    repo: string,
+    issueNumber: number,
+  ): Promise<GitHubIssue> {
     const response = await this.octokit.rest.issues.get({
       owner,
       repo,
@@ -227,15 +258,22 @@ export class OctokitGitHubClient implements IGitHubClient {
     owner: string,
     repo: string,
     filePath: string,
-  ): Promise<string | null> {
+  ): Promise<GitHubFile | null> {
     try {
       const response = await this.octokit.request(
         "GET /repos/{owner}/{repo}/contents/{path}",
         { owner, repo, path: filePath },
       );
       this.updateRateLimit(response.headers as Record<string, string>);
-      const data = response.data as { content: string; encoding: string };
-      return Buffer.from(data.content, "base64").toString("utf-8");
+      const data = response.data as {
+        content: string;
+        encoding: string;
+        sha: string;
+      };
+      return {
+        content: Buffer.from(data.content, "base64").toString("utf-8"),
+        sha: data.sha,
+      };
     } catch {
       return null;
     }

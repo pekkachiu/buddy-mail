@@ -11,20 +11,20 @@
 
 ## Phase 2 — 初始化 + 好友系統
 
-- [ ] src/github/mailbox.ts：建立 buddy-mailbox repo + friends.json
-- [ ] src/github/friends.ts：好友 CRUD、friend-request Issue 管理
-- [ ] src/tools/init.ts：初始化流程（含隱私警告）
-- [ ] src/tools/add-friend.ts
-- [ ] src/tools/accept-friend.ts + reject-friend.ts
-- [ ] src/tools/friend-requests.ts + friends.ts + block.ts
+- [x] src/github/mailbox.ts：建立 buddy-mailbox repo + friends.json
+- [x] src/github/friends.ts：好友 CRUD、friend-request Issue 管理
+- [x] src/tools/init.ts：初始化流程（含隱私警告）
+- [x] src/tools/add-friend.ts
+- [x] src/tools/accept-friend.ts + reject-friend.ts
+- [x] src/tools/friend-requests.ts + friends.ts + block.ts
 
 ## Phase 3 — 寄信收信
 
-- [ ] src/github/issues.ts：Issue CRUD + metadata 解析
-- [ ] src/tools/send.ts：含互為好友驗證
-- [ ] src/tools/inbox.ts：含分頁 + 過濾 + 序號
-- [ ] src/tools/read.ts：支援序號 / ID / --latest
-- [ ] src/tools/reply.ts
+- [x] src/github/issues.ts：Issue CRUD + metadata 解析
+- [x] src/tools/send.ts：含互為好友驗證
+- [x] src/tools/inbox.ts：含分頁 + 過濾 + 序號
+- [x] src/tools/read.ts：支援序號 / ID / --latest
+- [x] src/tools/reply.ts
 
 ## Phase 4 — 體驗層 + 文件
 
